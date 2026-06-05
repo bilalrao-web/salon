@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf7f2;
+  --surface: #ffffff;
+  --primary: #6b1e3d;
+  --primary-light: #8b2e52;
+  --accent: #c9a84c;
+  --dark: #1a1108;
+  --text-primary: #1a1108;
+  --text-secondary: #6b6560;
+  --border: #e8e0d5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background font-body text-text-primary antialiased;
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24;
+  }
+
+  .section-title {
+    @apply font-heading text-3xl font-medium text-text-primary sm:text-4xl lg:text-5xl;
+  }
+
+  .section-subtitle {
+    @apply mt-3 max-w-2xl text-base text-text-secondary sm:text-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-primary-light hover:shadow-lg;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-full bg-accent px-8 py-4 text-base font-semibold text-dark transition-all duration-300 hover:shadow-lg;
+  }
+
+  .btn-accent:hover {
+    filter: brightness(0.95);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-primary bg-transparent px-6 py-3 text-sm font-medium text-primary transition-all duration-300 hover:bg-primary hover:text-white;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-text-primary transition-colors duration-300 hover:text-primary;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .diagonal-texture {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 10px,
+      rgba(201, 168, 76, 0.03) 10px,
+      rgba(201, 168, 76, 0.03) 11px
+    );
+  }
+
+  .gold-top-border {
+    @apply border-t-4 border-accent;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(107, 30, 61, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(107, 30, 61, 0);
+  }
+}
+
+.animate-pulse-booking {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
